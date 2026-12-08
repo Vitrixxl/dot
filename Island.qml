@@ -94,7 +94,7 @@ PanelWindow {
             // Les éléments de la barre, par-dessus les pages : les mêmes au repos et dans le panneau.
             Item {
                 id: bar
-                readonly property int barW: spaces.width + 12 + 64 + 12 + status.width + 28
+                readonly property real barW: spaces.width + 12 + 64 + 12 + status.width + 28
                 readonly property real barLeft: Math.round((win.width - barW) / 2) + 14
                 readonly property real dockLeft: Math.round((win.width - 420) / 2) + 18
                 // y dans l'îlot, calé sur les pixels de l'écran
@@ -106,13 +106,13 @@ PanelWindow {
                 Workspaces {
                     id: spaces
                     x: win.go(bar.barLeft, bar.dockLeft)
-                    y: bar.down(12, 22)
+                    y: bar.down((Theme.islandH - height) / 2, 22)
                 }
                 DotClock {
                     id: dots
                     pitch: 2; toPitch: 5; grow: win.dock
                     x: win.go(bar.barLeft + spaces.width + 12, bar.dockLeft)
-                    y: bar.down(7, 44)
+                    y: bar.down((Theme.islandH - from.step * 6 - from.dot) / 2, 44)
                 }
                 Status {
                     id: status
@@ -164,9 +164,9 @@ PanelWindow {
             Rectangle {
                 required property HyprlandWorkspace modelData
                 anchors.verticalCenter: parent.verticalCenter
-                height: 6
-                width: modelData.active ? 18 : 6
-                radius: 3
+                height: 5.6
+                width: modelData.active ? 18.4 : 5.6
+                radius: 2.8
                 color: modelData.urgent ? Theme.red : modelData.active ? Theme.fg : Theme.faint
                 Behavior on width { NumberAnimation { duration: Theme.med; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.emph } }
                 Behavior on color { ColorAnimation { duration: Theme.med } }
@@ -216,7 +216,7 @@ PanelWindow {
         }
         Rectangle {
             visible: !Ui.dnd && Ui.notifications.length > 0
-            width: 5; height: 5; radius: 2.5
+            width: 5.6; height: 5.6; radius: 2.8
             color: Theme.red
             anchors.verticalCenter: parent.verticalCenter
         }

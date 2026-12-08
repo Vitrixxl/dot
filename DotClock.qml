@@ -16,9 +16,11 @@ Item {
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
     // Calé sur les pixels de l'écran, pour un espacement identique partout.
-    readonly property real dpr: Screen.devicePixelRatio
+    // Celui de la fenêtre : l'écran annonce 2 quand son échelle est de 1,25.
+    readonly property real dpr: QsWindow.window?.devicePixelRatio ?? Screen.devicePixelRatio
     function size(pitch) {
-        const px = Math.max(3, Math.round(pitch * dpr)), dot = Math.min(px - 1, Math.round(px * 0.84)) / dpr
+        const raw = Math.max(2.5, pitch * dpr), px = raw < 3 ? raw : Math.round(raw) // tout petit, arrondir se voit
+        const dot = Math.min(Math.ceil(px) - 1, Math.round(px * 0.84)) / dpr
         return { step: px / dpr, dot, round: px < 5 ? 0 : dot / 2 } // trop petit pour un cercle net
     }
     readonly property var from: size(pitch)

@@ -650,11 +650,11 @@ Item {
             }
             Rectangle {
                 visible: t.more
-                Layout.preferredWidth: 36; Layout.preferredHeight: 36
-                radius: 18
+                Layout.preferredWidth: 50; Layout.preferredHeight: 50
+                radius: 25
                 color: moreArea.containsMouse ? (t.on ? "#d8d8d8" : Theme.line) : "transparent"
-                Icon { anchors.centerIn: parent; text: "chevron_right"; size: 18; color: t.on ? Theme.bg : Theme.dim }
-                MouseArea { id: moreArea; anchors.fill: parent; hoverEnabled: true; onClicked: t.opened() }
+                Icon { anchors.centerIn: parent; text: "chevron_right"; size: 26; color: t.on ? Theme.bg : Theme.dim }
+                MouseArea { id: moreArea; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true; onClicked: t.opened() }
             }
         }
     }

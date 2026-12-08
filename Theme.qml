@@ -27,10 +27,11 @@ Singleton {
     readonly property int med: 300
     readonly property int slow: 460
 
-    readonly property int islandTop: 6
-    readonly property int islandH: 30
+    // 37 pixels à l'échelle 1,25, impair comme l'heure, les espaces et le point rouge : ils se centrent pile.
+    readonly property real islandTop: 6.4
+    readonly property real islandH: 29.6
     // Hauteur réservée en haut de chaque écran pour l'îlot au repos.
-    readonly property int reserve: islandTop + islandH + 4
+    readonly property int reserve: 40
 
     // Fond d'écran : vide = noir à points. Sinon un chemin d'image.
     readonly property string wallpaper: ""
