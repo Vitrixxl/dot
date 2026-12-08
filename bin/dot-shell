@@ -1,0 +1,9 @@
+#!/bin/sh
+# Lance le shell Dot (Quickshell) et le relance s'il s'arrête.
+# Un seul superviseur par session : le verrou empêche les doublons.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/dot-shell.lock"
+flock -n 9 || exit 0
+while :; do
+    qs >/dev/null 2>&1 # journaux : qs log
+    sleep 1
+done
