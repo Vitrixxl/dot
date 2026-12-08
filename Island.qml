@@ -67,8 +67,8 @@ PanelWindow {
         height: h
         radius: Math.min(height / 2, 26)
         color: Theme.bg
-        border.width: 1
-        border.color: win.view === "idle" ? "transparent" : Theme.line
+        border.width: 1.6 // 2 pixels à l'échelle 1,25
+        border.color: "#3a3a3d"
         clip: true
 
         Behavior on width { NumberAnimation { duration: Theme.slow; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.glide } }
