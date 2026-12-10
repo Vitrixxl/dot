@@ -98,18 +98,21 @@ Scope {
                     Behavior on width { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
                     Behavior on border.color { ColorAnimation { duration: Theme.med } }
 
+                    // Recentré en glissant : les points déjà là se décalent doucement, le nouveau apparaît.
                     Row {
                         id: dots
-                        anchors.centerIn: parent
+                        x: Math.round((field.width - width) / 2)
+                        anchors.verticalCenter: parent.verticalCenter
                         spacing: 8
+                        Behavior on x { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
                         Repeater {
                             model: root.buffer.length
                             Rectangle {
                                 width: 8; height: 8; radius: 4
                                 color: pam.active ? Theme.dim : Theme.fg
-                                scale: 0
-                                Component.onCompleted: scale = 1
-                                Behavior on scale { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutBack } }
+                                opacity: 0
+                                Component.onCompleted: opacity = 1
+                                Behavior on opacity { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutQuad } }
                             }
                         }
                     }

@@ -63,7 +63,7 @@ Item {
                 spacing: 12
                 SystemClock { id: clock; precision: SystemClock.Minutes }
                 Item { width: 130; height: 33 }
-                Caps { text: Qt.formatDate(clock.date, "dddd dd MMMM") }
+                Caps { text: Qt.formatDate(clock.date, "ddd dd MMMM") }
             }
             Item { Layout.fillWidth: true }
             Column {
@@ -83,20 +83,12 @@ Item {
                     on: parent.bat && parent.bat.percentage < 0.2 && UPower.onBattery ? Theme.red : Theme.fg
                 }
             }
-            IconButton {
+            // Serrés : avec la batterie, l'en-tête tient juste dans les 384 points du panneau.
+            Row {
                 Layout.alignment: Qt.AlignBottom
-                icon: "package_2"; size: 36
-                onClicked: Ui.packages()
-            }
-            IconButton {
-                Layout.alignment: Qt.AlignBottom
-                icon: "monitoring"; size: 36
-                onClicked: Ui.monitor()
-            }
-            IconButton {
-                Layout.alignment: Qt.AlignBottom
-                icon: "power_settings_new"; size: 36
-                onClicked: Ui.open("power")
+                IconButton { icon: "package_2"; size: 36; onClicked: Ui.packages() }
+                IconButton { icon: "monitoring"; size: 36; onClicked: Ui.monitor() }
+                IconButton { icon: "power_settings_new"; size: 36; onClicked: Ui.open("power") }
             }
         }
 
